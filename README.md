@@ -130,10 +130,10 @@ Evaluated on the IBM Telco benchmark dataset using an unbiased, 100% evaluated h
 
 | Model | Concordance Index (C-Index) $\uparrow$ | Integrated Brier Score (IBS) $\downarrow$ | Brier Score @ 12M $\downarrow$ | Brier Score @ 24M $\downarrow$ | Brier Score @ 36M $\downarrow$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **DeepSurv (PyTorch)** | **0.6111** | **0.1483** | 0.1610 | 0.1742 | 0.1504 |
-| **CoxPH Baseline** | 0.6066 | 0.1480 | 0.1582 | 0.1738 | 0.1511 |
-| **DeepHit Discrete Engine** | 0.6027 | 0.1569 | 0.1685 | 0.1812 | 0.1601 |
-| **Random Survival Forest** | 0.5950 | 0.2123 | 0.2014 | 0.2240 | 0.2115 |
+| **DeepSurv (PyTorch)** | **0.6111** | **0.1483** | 0.2143 | 0.2227 | 0.1723 |
+| **CoxPH Baseline** | 0.6066 | 0.1480 | 0.2156 | 0.2236 | 0.1722 |
+| **DeepHit Discrete Engine** | 0.6027 | 0.1569 | 0.2194 | 0.2277 | 0.1829 |
+| **Random Survival Forest (Fallback)** | 0.5950 | 0.2123 | 0.3485 | 0.3053 | 0.2322 |
 
 *Note: In compliance with sound evaluation methodology, Stage 2 filtering is optional on the training split (disabled by default in the dashboard/CLI pipeline, retaining 100.0% of training signal), ensuring zero data leakage and 0% test set filtering.*
 
@@ -199,7 +199,7 @@ The application will start and open in your default browser at `http://localhost
 
 ### Running the Test Suite
 
-Execute the complete automated test suite (154 tests):
+Execute the complete automated test suite (156 tests):
 
 ```powershell
 python -m pytest -v

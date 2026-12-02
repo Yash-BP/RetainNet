@@ -77,11 +77,11 @@ def main():
         if args.telco_path is None:
             print("[ERROR] --telco-path is required when --dataset is telco")
             sys.exit(1)
-        print(f"\n[1/6] Loading dataset from: {args.telco_path}")
+        print(f"\n[1/7] Loading dataset from: {args.telco_path}")
         loader = TelcoDatasetLoader(filepath=args.telco_path)
         df = loader.load()
     else:
-        print(f"\n[1/6] Generating {args.n_samples} synthetic survival samples (Weibull distribution)...")
+        print(f"\n[1/7] Generating {args.n_samples} synthetic survival samples (Weibull distribution)...")
         gen = SyntheticSurvivalDataGenerator(seed=args.seed)
         df = gen.generate(n_samples=args.n_samples)
 
@@ -117,7 +117,7 @@ def main():
     print(f"       Engineered features: {len(pipeline.feature_names)} total")
 
     # ──────────────────────────── STAGE 1 & 2: HYBRID PIPELINE ────────────────────────────
-    print(f"\n[3/6] Stage 1: K-Means Behavioral Segmentation (k={args.n_clusters})...")
+    print(f"\n[3/7] Stage 1: K-Means Behavioral Segmentation (k={args.n_clusters})...")
     from retainnet.pipeline import RetainNetHybridPipeline
     hybrid = RetainNetHybridPipeline(n_clusters=args.n_clusters, random_state=args.seed)
     result = hybrid.fit_transform(X_train, T_train, E_train)
@@ -137,7 +137,7 @@ def main():
     print(f"       Signal retention: {result['retention_rate']:.1%}")
 
     # ──────────────────────────── STAGE 3: MODEL TRAINING ────────────────────────────
-    print(f"\n[4/6] Stage 3: Training survival models...")
+    print(f"\n[4/7] Stage 3: Training survival models...")
     times = np.linspace(1, args.horizon, args.horizon)
     models_to_train = []
 
